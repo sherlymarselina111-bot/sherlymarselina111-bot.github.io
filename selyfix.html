@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sherly Marselina | Login Dulu Ya Best 💕</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe6f0, #fff5fa);
+      overflow-x: hidden;
+      transition: background 1s ease;
+    }
+
+    /* LOGIN PAGE */
+    #loginPage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      opacity: 1;
+      transition: opacity 0.8s ease;
+    }
+
+    #loginPage.fadeOut {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px 35px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 320px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .login-box h2 {
+      color: #ff6392;
+      margin-bottom: 15px;
+    }
+
+    .info {
+      background: #fff0f5;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      color: #555;
+      font-size: 0.95em;
+    }
+
+    .info strong {
+      color: #ff6392;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ffb6c9;
+      border-radius: 10px;
+      font-size: 1em;
+      transition: box-shadow 0.3s;
+    }
+
+    input:focus {
+      box-shadow: 0 0 8px #ffb6c9;
+      outline: none;
+    }
+
+    button {
+      background: #ff9eb8;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 1em;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #ff739d;
+      transform: scale(1.05);
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 8px;
+    }
+
+    /* MAIN PAGE */
+    #mainPage {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #mainPage.fadeIn {
+      display: block;
+      opacity: 1;
+    }
+
+    nav {
+      background: #ffb6c9;
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffe6f0;
+    }
+
+    #logoutBtn {
+      background: #ff8ca8;
+      border: none;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+      float: right;
+      margin-right: 20px;
+    }
+
+    #logoutBtn:hover {
+      background: #ff5f88;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff9eb8, #ffb6c9);
+      color: white;
+      padding: 60px 20px;
+      border-bottom-left-radius: 50% 20%;
+      border-bottom-right-radius: 50% 20%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      font-size: 2.8em;
+    }
+
+    /* SECTION STYLE */
+    section {
+      display: none;
+      padding: 50px 40px;
+      max-width: 800px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(255, 182, 201, 0.25);
+      opacity: 0;
+      transform: translateY(25px);
+      transition: all 0.6s ease;
+    }
+
+    section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      color: #ff6392;
+      margin-bottom: 25px;
+      border-bottom: 3px solid #ff9eb8;
+      display: inline-block;
+      padding-bottom: 6px;
+      font-size: 1.6em;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.8;
+      font-size: 1.05em;
+    }
+
+    .button {
+      display: inline-block;
+      margin: 12px;
+      padding: 12px 28px;
+      background-color: #ff9eb8;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 10px rgba(255, 118, 157, 0.3);
+    }
+
+    .button:hover {
+      background-color: #ff739d;
+      transform: scale(1.05);
+    }
+
+    .media-box {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .media-box p {
+      margin-top: 8px;
+      color: #888;
+      font-style: italic;
+      font-size: 0.95em;
+    }
+
+    table {
+      width: 90%;
+      border-collapse: collapse;
+      margin: 20px auto;
+      text-align: center;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      border: 2px solid #f3b6c2;
+    }
+
+    th, td {
+      border: 1px solid #f3b6c2;
+      padding: 10px;
+    }
+
+    thead {
+      background-color: #f9c8d2;
+    }
+
+    footer {
+      background: #fff0f5;
+      padding: 20px;
+      color: #777;
+      margin-top: 40px;
+      font-size: 0.9em;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Suara efek -->
+  <audio id="loginSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7e3b7ce7ee.mp3?filename=success-1-6297.mp3"></audio>
+  <audio id="logoutSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_545b906cf3.mp3?filename=button-click-110277.mp3"></audio>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage">
+    <div class="login-box">
+      <h2>🔐 Login dulu ya, Best! 🌸</h2>
+      <div class="info">
+        <p><strong>Username:</strong> ..</p>
+        <p><strong>Password:</strong> ...</p>
+      </div>
+      <input type="text" id="username" placeholder="Masukkan Username">
+      <input type="password" id="password" placeholder="Masukkan Password">
+      <button onclick="login()">Masuk</button>
+      <p class="error" id="errorMsg"></p>
+    </div>
+  </div>
+
+  <!-- MAIN PAGE -->
+  <div id="mainPage">
+    <nav>
+      <a onclick="showSection('tentang')">🏠 Tentang</a>
+      <a onclick="showSection('hobi')">🎨 Hobi</a>
+      <a onclick="showSection('kontak')">💌 Kontak</a>
+      <a onclick="showSection('galeri')">📂 Galeri</a>
+      <a onclick="showSection('silsilah')">📌 Silsilah</a>
+      <button id="logoutBtn" onclick="logout()">🚪 Logout</button>
+    </nav>
+
+    <header>
+      <h1>Selamat Datang di Website Sherly Marselina 💕</h1>
+      <p>Pecinta Kucing Pastinya 🐱</p>
+    </header>
+
+    <main>
+      <section id="tentang" class="active">
+        <h2>Tentang Saya</h2>
+        <p>Halo! Nama saya <strong>Sherly Marselina</strong>, atau akrab disapa Lily. Saya berusia 17 tahun dan siswi SMKN 2 jurusan Elektronika. Saya senang membuat tampilan web dan mengembangkan ide kreatif di dunia digital.</p>
+      </section>
+
+      <section id="hobi">
+        <h2>Hobi</h2>
+        <p>Saya suka membaca novel, membuat desain tampilan web, dan mencoba membuat aplikasi sederhana.</p>
+      </section>
+
+      <section id="kontak">
+        <h2>Kontak</h2>
+        <a href="mailto:sherlymarselina111@gmail.com" class="button">📧 Email Saya</a>
+        <a href="https://instagram.com/shrlymrslna_" target="_blank" class="button">📸 Instagram</a>
+      </section>
+
+      <section id="galeri">
+        <h2>Galeri Media</h2>
+
+        <div class="media-box">
+          <p>📸 Foto Saya</p>
+          <img src="foto_sherly.jpg" alt="Foto Sherly" width="450">
+        </div>
+
+        <div class="media-box">
+            <p>🎥 Video Saya</p>
+          <video controls width="80%">
+            <source src="videoo_sherly.mp4" type="video/mp4">
+          </video>
+          
+        </div>
+
+        <div class="media-box">
+                    <p>🎧 Sound Fav</p>
+            <audio controls>
+            <source src="audio.mp3" type="audio/mp3">
+          </audio>
+        </div>
+      </section>
+
+      <section id="silsilah">
+        <h2>Silsilah Keluarga Saya</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Hubungan</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Papa</td><td>Ayah</td><td>39 tahun | Karyawan Swasta | Hobi: Nonton Bola</td></tr>
+            <tr><td>Mama</td><td>Ibu</td><td>48 tahun | IRT | Hobi: Memasak</td></tr>
+            <tr><td>Fitriana</td><td>Anak Pertama</td><td>20 tahun | Kuliah | Hobi: Memasak</td></tr>
+            <tr><td>Sherly</td><td>Anak Kedua</td><td>17 tahun | SMK | Hobi: Membaca</td></tr>
+            <tr><td>Viona</td><td>Anak Ketiga</td><td>13 tahun | SMP | Hobi: Menari</td></tr>
+            <tr><td>Fikri</td><td>Anak Keempat</td><td>11 tahun | SD | Hobi: Bermain Sepeda</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      © 2025 Sherly Marselina 💕 | “Kalau error, mungkin keyboard-nya lagi galau 😅”
+    </footer>
+  </div>
+
+  <script>
+    const correctUsername = "..";
+    const correctPassword = "...";
+    const loginSound = document.getElementById("loginSound");
+    const logoutSound = document.getElementById("logoutSound");
+
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const err = document.getElementById("errorMsg");
+
+      if (user === correctUsername && pass === correctPassword) {
+        err.textContent = "";
+        loginSound.play();
+        document.getElementById("loginPage").classList.add("fadeOut");
+        setTimeout(() => {
+          document.getElementById("loginPage").style.display = "none";
+          document.getElementById("mainPage").classList.add("fadeIn");
+        }, 800);
+      } else {
+        err.textContent = "❌ Username atau password salah!";
+      }
+    }
+
+    function logout() {
+      logoutSound.play();
+      document.getElementById("mainPage").classList.remove("fadeIn");
+      setTimeout(() => {
+        document.getElementById("mainPage").style.display = "none";
+        document.getElementById("loginPage").style.display = "flex";
+        document.getElementById("loginPage").classList.remove("fadeOut");
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+      }, 600);
+    }
+
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(id);
+      setTimeout(() => target.classList.add("active"), 100);
+    }
+  </script>
+</body>
+</html>
